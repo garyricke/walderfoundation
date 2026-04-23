@@ -676,11 +676,12 @@ ul { list-style: none; padding: 0; margin: 0; }
   background: var(--navy-ink);
   overflow: hidden;
 }
-.chicago-bg {
+.chicago-video {
   position: absolute; inset: 0; z-index: -1;
-  background-image: var(--bg);
-  background-size: cover; background-position: center;
-  opacity: 0.45;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  background: var(--navy-ink);
 }
 .chicago::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
@@ -985,7 +986,7 @@ body[data-stimulus="low"] .hero-grain { display: none; }
 body[data-eco="on"] .hero-img,
 body[data-eco="on"] .impact-bg,
 body[data-eco="on"] .partner-bg,
-body[data-eco="on"] .chicago-bg { filter: saturate(0.65) contrast(0.9); }
+body[data-eco="on"] .chicago-video { filter: saturate(0.65) contrast(0.9); }
 body[data-eco="on"] .hero-img { animation: none; }
 body[data-eco="on"] .voice-media img { filter: saturate(0.8); }
 

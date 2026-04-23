@@ -417,8 +417,13 @@
     </section>
 
     <!-- CHICAGO / LEGACY -->
-    <section class="chicago" aria-labelledby="chicagoHeading" style="--bg:url('assets/generated/chicago-dusk.png')">
-      <div class="chicago-bg" aria-hidden="true"></div>
+    <section class="chicago" aria-labelledby="chicagoHeading">
+      <video class="chicago-video" id="chicagoVideo"
+             autoplay muted loop playsinline preload="metadata"
+             poster="assets/generated/chicago-dusk.png"
+             aria-hidden="true">
+        <source src="https://res.cloudinary.com/dsbllwpbh/video/upload/v1776973431/chicago-skyline_sgia2s.mp4" type="video/mp4" />
+      </video>
       <div class="wrap chicago-inner">
         <div class="chicago-copy">
           <p class="eyebrow small light">Rooted in Chicago</p>
