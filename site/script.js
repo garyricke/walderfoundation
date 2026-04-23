@@ -200,28 +200,28 @@
   const contrastMode = document.getElementById('contrastMode');
   const langSel = document.getElementById('langSel');
 
-  const chicagoVideo = document.getElementById('chicagoVideo');
-  const syncChicagoVideo = () => {
-    if (!chicagoVideo) return;
+  const heroVideo = document.getElementById('heroVideo');
+  const syncHeroVideo = () => {
+    if (!heroVideo) return;
     const shouldPause = root.dataset.stimulus === 'low' || root.dataset.eco === 'on' || prefersReduced;
     if (shouldPause) {
-      chicagoVideo.pause();
-      chicagoVideo.removeAttribute('autoplay');
+      heroVideo.pause();
+      heroVideo.removeAttribute('autoplay');
     } else {
-      const p = chicagoVideo.play();
+      const p = heroVideo.play();
       if (p && typeof p.catch === 'function') p.catch(() => {});
     }
   };
 
-  const applyLowStim = (on) => { root.dataset.stimulus = on ? 'low' : 'full'; persist('walder_lowStim', on ? '1' : '0'); syncChicagoVideo(); };
-  const applyEco     = (on) => { root.dataset.eco = on ? 'on' : 'off'; persist('walder_eco', on ? '1' : '0'); syncChicagoVideo(); };
+  const applyLowStim = (on) => { root.dataset.stimulus = on ? 'low' : 'full'; persist('walder_lowStim', on ? '1' : '0'); syncHeroVideo(); };
+  const applyEco     = (on) => { root.dataset.eco = on ? 'on' : 'off'; persist('walder_eco', on ? '1' : '0'); syncHeroVideo(); };
   const applyContrast= (on) => { root.dataset.contrast = on ? 'high' : 'normal'; persist('walder_contrast', on ? '1' : '0'); };
 
   // restore
   if (restore('walder_lowStim') === '1' || prefersReduced) { lowStim.checked = true; applyLowStim(true); }
   if (restore('walder_eco') === '1') { ecoMode.checked = true; applyEco(true); }
   if (restore('walder_contrast') === '1') { contrastMode.checked = true; applyContrast(true); }
-  syncChicagoVideo();
+  syncHeroVideo();
 
   lowStim?.addEventListener('change', (e) => applyLowStim(e.target.checked));
   ecoMode?.addEventListener('change', (e) => applyEco(e.target.checked));
