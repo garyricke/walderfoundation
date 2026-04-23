@@ -1,0 +1,38 @@
+# Netlify configuration — Walder Foundation concept rebuild
+# One-click deploy: connect this repo in Netlify and it'll just work.
+
+[build]
+  publish = "site"
+  # No build command — this is a plain static site.
+
+# Pretty URLs: /strategy → /strategy.html
+[[redirects]]
+  from = "/strategy"
+  to = "/strategy.html"
+  status = 200
+
+# Sensible defaults for a static marketing site
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+# Long cache for immutable assets (images, fonts)
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Shorter cache for CSS/JS so updates propagate without cache-busting
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
