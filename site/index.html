@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Walder Foundation — Chicago's Creativity. The World's Progress.</title>
+  <meta name="description" content="The Walder Foundation invests in science innovation, environmental sustainability, the performing arts, migration and immigrant communities, and Jewish life — rooted in Chicago, reaching the world." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/img/walder-logo-blue.jpg" />
+</head>
+<body data-theme="light" data-motion="full" data-stimulus="full">
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- HEADER -->
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Walder Foundation — Home">
+        <img src="assets/img/walder-logo-blue.jpg" alt="" class="brand-mark" />
+        <span class="sr-only">Walder Foundation</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#pillars">Our Work</a></li>
+          <li><a href="#impact">Impact</a></li>
+          <li><a href="#voices">Voices</a></li>
+          <li><a href="#partner">Partner</a></li>
+          <li><a href="#legacy">Legacy</a></li>
+          <li><a href="#news">News</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="strategy.html" title="Strategy &amp; economics brief">Strategy</a>
+        <button class="btn btn-ghost" id="openSearch" aria-label="Open intent search">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Search</span>
+        </button>
+        <a class="btn btn-primary" href="#partner">Partner with Us</a>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile nav drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <ul>
+        <li><a href="#pillars">Our Work</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#voices">Voices</a></li>
+        <li><a href="#partner">Partner</a></li>
+        <li><a href="#legacy">Legacy</a></li>
+        <li><a href="#news">News</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO — The Vitality Pulse -->
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/generated/hero-impact-mosaic.png" alt="" class="hero-img" />
+        <div class="hero-veil"></div>
+        <div class="hero-grain"></div>
+      </div>
+
+      <div class="wrap hero-content">
+        <p class="eyebrow"><span class="dot"></span> A Chicago Family Foundation</p>
+        <h1 id="heroHeading" class="display">
+          <span class="line-1">Chicago's Creativity.</span>
+          <span class="line-2">The World's Progress.</span>
+        </h1>
+        <p class="hero-sub">
+          We invest in the people, ideas, and communities that expand human possibility —
+          from CRISPR breakthroughs and water resilience to the performing arts, migration equity, and Jewish life.
+        </p>
+
+        <form class="intent-search" id="intentSearch" role="search" aria-label="What brings you here today?">
+          <label for="intentInput" class="sr-only">What brings you here today?</label>
+          <div class="intent-field">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a5 5 0 00-5 5v1a5 5 0 1010 0V8a5 5 0 00-5-5zM8 14h8a3 3 0 013 3v1H5v-1a3 3 0 013-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <input id="intentInput" type="text" placeholder="What brings you here today?" autocomplete="off" />
+            <button type="submit" class="btn btn-primary btn-sm">Ask</button>
+          </div>
+          <div class="intent-chips" role="listbox" aria-label="Suggested questions">
+            <button type="button" class="chip" data-intent="scientist">I'm a scientist looking for WISE scales</button>
+            <button type="button" class="chip" data-intent="artist">I'm an artist seeking the Platform Awards</button>
+            <button type="button" class="chip" data-intent="resident">I'm a resident of Chicago</button>
+            <button type="button" class="chip" data-intent="journalist">I'm a journalist</button>
+            <button type="button" class="chip" data-intent="funder">I'm a peer funder</button>
+          </div>
+          <div class="intent-result" id="intentResult" hidden aria-live="polite"></div>
+          <p class="ai-note"><span class="ai-badge">AI</span> Conversational guide. <a href="#ai-note">How your query is used</a>.</p>
+        </form>
+
+        <a class="scroll-cue" href="#pillars" aria-label="Scroll to our areas of work">
+          <span>Explore</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v14m0 0l-6-6m6 6l6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- INTRO / MISSION BAND -->
+    <section class="mission-band" aria-label="Our mission">
+      <div class="wrap mission-grid">
+        <p class="mission-label">Our Commitment</p>
+        <p class="mission-statement">
+          Since 2018, the Walder Foundation has championed Chicago and invested in the
+          breakthroughs, artists, and neighborhoods that move the world forward. We work by invitation —
+          and we share what we learn with everyone.
+        </p>
+        <div class="mission-meta">
+          <div><strong>500+</strong><span>Grantee partners</span></div>
+          <div><strong>5</strong><span>Program pillars</span></div>
+          <div><strong>Chicago</strong><span>Anchored. Globally engaged.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PILLARS — The Impact Mosaic -->
+    <section class="pillars" id="pillars" aria-labelledby="pillarsHeading">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow small">Our Areas of Focus</p>
+          <h2 id="pillarsHeading" class="display-sm">Five pillars. One interconnected mission.</h2>
+          <p class="section-sub">Hover or tap any pillar to preview the impact beneath it.</p>
+        </header>
+
+        <div class="mosaic">
+          <!-- Science -->
+          <a href="#" class="node node-science" data-pillar="science" style="--img:url('assets/img/focus-science.jpg')">
+            <div class="node-media" aria-hidden="true">
+              <svg class="motif motif-lattice" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <defs><pattern id="lattice" width="16" height="16" patternUnits="userSpaceOnUse">
+                  <circle cx="8" cy="8" r="1.2" fill="currentColor"/>
+                  <line x1="8" y1="8" x2="24" y2="8" stroke="currentColor" stroke-width="0.4"/>
+                  <line x1="8" y1="8" x2="8" y2="24" stroke="currentColor" stroke-width="0.4"/>
+                  <line x1="8" y1="8" x2="24" y2="24" stroke="currentColor" stroke-width="0.3"/>
+                </pattern></defs>
+                <rect width="100" height="100" fill="url(#lattice)"/>
+              </svg>
+            </div>
+            <div class="node-body">
+              <p class="node-kicker">01 · Science Innovation</p>
+              <h3 class="node-title">Breakthroughs worth betting on.</h3>
+              <p class="node-stat"><span class="k">36</span> postdoctoral fellows funded through the Biota Awards</p>
+              <span class="node-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <!-- Sustainability -->
+          <a href="#" class="node node-sustain" data-pillar="sustain" style="--img:url('assets/img/focus-environment.jpg')">
+            <div class="node-media" aria-hidden="true">
+              <svg class="motif motif-wave" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,60 C20,40 40,80 60,60 C80,40 100,60 100,60 L100,100 L0,100 Z" fill="currentColor" opacity="0.18"/>
+                <path d="M0,70 C25,55 50,85 75,65 C90,55 100,68 100,68 L100,100 L0,100 Z" fill="currentColor" opacity="0.12"/>
+              </svg>
+            </div>
+            <div class="node-body">
+              <p class="node-kicker">02 · Environmental Sustainability</p>
+              <h3 class="node-title">Water, land, and climate resilience.</h3>
+              <p class="node-stat"><span class="k">4.2M</span> people reached by the WISE Scales — now adopted in 3 national health systems</p>
+              <span class="node-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <!-- Arts -->
+          <a href="#" class="node node-arts" data-pillar="arts" style="--img:url('assets/img/focus-arts.jpg')">
+            <div class="node-media" aria-hidden="true">
+              <svg class="motif motif-kinetic" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <g stroke="currentColor" stroke-width="0.5" fill="none">
+                  <circle cx="50" cy="50" r="12"/>
+                  <circle cx="50" cy="50" r="22"/>
+                  <circle cx="50" cy="50" r="32"/>
+                  <circle cx="50" cy="50" r="42"/>
+                </g>
+              </svg>
+            </div>
+            <div class="node-body">
+              <p class="node-kicker">03 · Performing Arts</p>
+              <h3 class="node-title">Artists at the center.</h3>
+              <p class="node-stat"><span class="k">$12.5M</span> committed to Chicago performing arts — 150+ organizations, workforce equity first</p>
+              <span class="node-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <!-- Migration -->
+          <a href="#" class="node node-migration" data-pillar="migration" style="--img:url('assets/img/focus-migration.jpg')">
+            <div class="node-media" aria-hidden="true">
+              <svg class="motif motif-weave" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <g stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.7">
+                  <path d="M0,20 Q25,0 50,20 T100,20"/>
+                  <path d="M0,40 Q25,20 50,40 T100,40"/>
+                  <path d="M0,60 Q25,40 50,60 T100,60"/>
+                  <path d="M0,80 Q25,60 50,80 T100,80"/>
+                </g>
+              </svg>
+            </div>
+            <div class="node-body">
+              <p class="node-kicker">04 · Migration &amp; Immigrant Communities</p>
+              <h3 class="node-title">Narrative change &amp; legal power.</h3>
+              <p class="node-stat"><span class="k">18,000</span> legal consultations funded across 24 neighborhood hubs</p>
+              <span class="node-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <!-- Jewish Life -->
+          <a href="#" class="node node-jewish" data-pillar="jewish" style="--img:url('assets/img/focus-jewish-life.jpg')">
+            <div class="node-media" aria-hidden="true">
+              <svg class="motif motif-halo" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <defs><radialGradient id="halo"><stop offset="0%" stop-color="currentColor" stop-opacity="0.5"/><stop offset="70%" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>
+                <circle cx="50" cy="50" r="50" fill="url(#halo)"/>
+              </svg>
+            </div>
+            <div class="node-body">
+              <p class="node-kicker">05 · Jewish Life</p>
+              <h3 class="node-title">Vitality &amp; faith-based service.</h3>
+              <p class="node-stat"><span class="k">$25M</span> in capital projects across three Chicago campuses</p>
+              <span class="node-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT COMMONS — By the Numbers Dashboard -->
+    <section class="impact" id="impact" aria-labelledby="impactHeading" style="--bg:url('assets/generated/impact-commons-bg.png')">
+      <div class="impact-bg" aria-hidden="true"></div>
+      <div class="wrap">
+        <header class="section-head light">
+          <p class="eyebrow small">The Impact Commons</p>
+          <h2 id="impactHeading" class="display-sm">What our grantmaking adds up to.</h2>
+          <p class="section-sub">A public-facing dashboard of our partners' work, 2018–2026. Click any number to meet the people behind it.</p>
+        </header>
+
+        <div class="stats">
+          <button class="stat" data-drill="arts">
+            <p class="stat-label">Arts Capacity</p>
+            <p class="stat-num"><span class="counter" data-to="12.5" data-prefix="$" data-suffix="M">$0M</span></p>
+            <p class="stat-sub">committed · 150+ Chicago organizations</p>
+          </button>
+          <button class="stat" data-drill="water">
+            <p class="stat-label">Water Resilience</p>
+            <p class="stat-num"><span class="counter" data-to="4.2" data-suffix="M">0M</span></p>
+            <p class="stat-sub">people reached · 5 Great Lakes partners</p>
+          </button>
+          <button class="stat" data-drill="jewish">
+            <p class="stat-label">Jewish Education</p>
+            <p class="stat-num"><span class="counter" data-to="25" data-prefix="$" data-suffix="M">$0M</span></p>
+            <p class="stat-sub">capital projects · 3 Chicago campuses</p>
+          </button>
+          <button class="stat" data-drill="migration">
+            <p class="stat-label">Migration Equity</p>
+            <p class="stat-num"><span class="counter" data-to="18000" data-suffix="+">0</span></p>
+            <p class="stat-sub">legal consultations · 24 hubs</p>
+          </button>
+          <button class="stat" data-drill="biota">
+            <p class="stat-label">Biota Awards</p>
+            <p class="stat-num"><span class="counter" data-to="36" data-suffix="">0</span></p>
+            <p class="stat-sub">postdoctoral fellows · 12 institutions</p>
+          </button>
+        </div>
+
+        <div class="drilldown" id="drilldown" hidden aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- VOICES — Community as Hero -->
+    <section class="voices" id="voices" aria-labelledby="voicesHeading">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow small">Perspectives</p>
+          <h2 id="voicesHeading" class="display-sm">The community is the hero.</h2>
+          <p class="section-sub">60-second stories from the scientists, artists, and neighbors shaping Walder-funded work.</p>
+        </header>
+
+        <div class="voice-grid">
+          <article class="voice-card">
+            <div class="voice-media">
+              <img src="assets/img/grantee-sera-young.png" alt="Dr. Sera Young accepting the Champions of Health Award, March 2025" />
+              <button class="play-btn" aria-label="Play Dr. Sera Young's story, 1 minute 08 seconds">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M7 5l12 7-12 7V5z" fill="currentColor"/></svg>
+              </button>
+              <span class="voice-runtime">1:08</span>
+            </div>
+            <div class="voice-body">
+              <p class="voice-kicker">Environmental Sustainability</p>
+              <h3>"The WISE Scales turned a household experience into global health data."</h3>
+              <p class="voice-by">Dr. Sera Young · Northwestern University</p>
+            </div>
+          </article>
+
+          <article class="voice-card">
+            <div class="voice-media">
+              <img src="assets/img/grantee-bailey-lab.png" alt="Dr. Scott Bailey's lab researchers at work" />
+              <button class="play-btn" aria-label="Play Bailey Lab story, 58 seconds">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M7 5l12 7-12 7V5z" fill="currentColor"/></svg>
+              </button>
+              <span class="voice-runtime">0:58</span>
+            </div>
+            <div class="voice-body">
+              <p class="voice-kicker">Science Innovation</p>
+              <h3>"An unrestricted grant let us ask the question no one was funding."</h3>
+              <p class="voice-by">The Bailey Lab · Johns Hopkins</p>
+            </div>
+          </article>
+
+          <article class="voice-card">
+            <div class="voice-media">
+              <img src="assets/img/grantee-depaul-training.png" alt="An attorney training at the DePaul Asylum & Immigration Law Clinic, January 2025" />
+              <button class="play-btn" aria-label="Play DePaul Asylum Clinic story, 1 minute 15 seconds">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M7 5l12 7-12 7V5z" fill="currentColor"/></svg>
+              </button>
+              <span class="voice-runtime">1:15</span>
+            </div>
+            <div class="voice-body">
+              <p class="voice-kicker">Migration &amp; Immigrant Communities</p>
+              <h3>"Every family who walks through these doors leaves with a plan."</h3>
+              <p class="voice-by">DePaul Asylum &amp; Immigration Law Clinic</p>
+            </div>
+          </article>
+
+          <article class="voice-card">
+            <div class="voice-media">
+              <img src="assets/img/grantee-jazz.png" alt="A jazz ensemble performing for International Jazz Day 2025" />
+              <button class="play-btn" aria-label="Play International Jazz Day story, 1 minute 02 seconds">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M7 5l12 7-12 7V5z" fill="currentColor"/></svg>
+              </button>
+              <span class="voice-runtime">1:02</span>
+            </div>
+            <div class="voice-body">
+              <p class="voice-kicker">Performing Arts</p>
+              <h3>"Capacity-building means we can say yes to a tour, and mean it."</h3>
+              <p class="voice-by">International Jazz Day Chicago</p>
+            </div>
+          </article>
+
+          <article class="voice-card">
+            <div class="voice-media">
+              <img src="assets/img/grantee-solu-volunteers.png" alt="Solu volunteers with Executive Director Hody Nemes clearing yards in Englewood" />
+              <button class="play-btn" aria-label="Play Solu volunteer story, 47 seconds">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M7 5l12 7-12 7V5z" fill="currentColor"/></svg>
+              </button>
+              <span class="voice-runtime">0:47</span>
+            </div>
+            <div class="voice-body">
+              <p class="voice-kicker">Jewish Life</p>
+              <h3>"Service as a practice — block by block, neighbor by neighbor."</h3>
+              <p class="voice-by">Solu · Englewood, Chicago</p>
+            </div>
+          </article>
+
+          <article class="voice-card">
+            <div class="voice-media">
+              <img src="assets/img/grantee-flooded-chicago.png" alt="A flooded Chicago street after a 2025 storm event" />
+              <button class="play-btn" aria-label="Play water resilience story, 1 minute 20 seconds">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M7 5l12 7-12 7V5z" fill="currentColor"/></svg>
+              </button>
+              <span class="voice-runtime">1:20</span>
+            </div>
+            <div class="voice-body">
+              <p class="voice-kicker">Environmental Sustainability</p>
+              <h3>"Climate adaptation starts on the block you live on."</h3>
+              <p class="voice-by">Great Lakes Water Coalition</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNER ENGAGEMENT JOURNEY -->
+    <section class="partner" id="partner" aria-labelledby="partnerHeading" style="--bg:url('assets/generated/partner-engagement.png')">
+      <div class="partner-bg" aria-hidden="true"></div>
+      <div class="wrap">
+        <header class="section-head light">
+          <p class="eyebrow small">Partner Engagement</p>
+          <h2 id="partnerHeading" class="display-sm">Our grantmaking is by invitation — the knowledge we build is not.</h2>
+          <p class="section-sub">
+            We don't accept unsolicited proposals, but there are real ways to connect,
+            contribute, and learn alongside us.
+          </p>
+        </header>
+
+        <div class="journey">
+          <article class="journey-card">
+            <div class="journey-num">01</div>
+            <h3>The Idea Lab</h3>
+            <p>Submit a two-minute video pitch or short letter of interest for our Landscape Analysis. Not a grant application — a way to make sure our next call considers yours.</p>
+            <a class="link" href="#">Submit to the Idea Lab →</a>
+          </article>
+          <article class="journey-card">
+            <div class="journey-num">02</div>
+            <h3>The Funding Navigator</h3>
+            <p>If your work doesn't match our priorities, our Chicago-area resource map connects you to peer funders, capacity-building programs, and the Arts Work Fund.</p>
+            <a class="link" href="#">Open the Navigator →</a>
+          </article>
+          <article class="journey-card">
+            <div class="journey-num">03</div>
+            <h3>Our Grantmaking Lifecycle</h3>
+            <p>An illustrated walk-through of how we identify partners, conduct site visits, and make decisions — so the process is legible to everyone, not just those already in the room.</p>
+            <a class="link" href="#">See the lifecycle →</a>
+          </article>
+          <article class="journey-card">
+            <div class="journey-num">04</div>
+            <h3>The Walder Portal</h3>
+            <p>A private space for current grantees — shared analytics, a Community of Practice, and a library of methodologies from across our portfolio.</p>
+            <a class="link" href="#">Grantee sign-in →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHICAGO / LEGACY -->
+    <section class="chicago" aria-labelledby="chicagoHeading" style="--bg:url('assets/generated/chicago-dusk.png')">
+      <div class="chicago-bg" aria-hidden="true"></div>
+      <div class="wrap chicago-inner">
+        <div class="chicago-copy">
+          <p class="eyebrow small light">Rooted in Chicago</p>
+          <h2 id="chicagoHeading" class="display-sm light">A global reach with a Lake Michigan address.</h2>
+          <p class="section-sub light">
+            Our neighborhoods are our first classroom. Explore the Chicago hubs where Walder partners
+            meet, work, and lead — from Englewood to Rogers Park to the Loop.
+          </p>
+          <a class="btn btn-outline-light" href="#">Open the Neighborhood Map</a>
+        </div>
+
+        <aside class="mini-map" aria-label="Chicago impact hubs">
+          <svg viewBox="0 0 220 260" role="img" aria-label="Map of Chicago impact hubs" class="map-svg">
+            <!-- stylized Chicago shape -->
+            <path d="M110 8 C 150 20 182 55 182 100 C 182 145 170 180 160 210 C 150 240 130 254 110 254 C 90 254 70 240 60 210 C 50 180 38 145 38 100 C 38 55 70 20 110 8 Z"
+                  fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+            <!-- impact hub dots -->
+            <g class="hub-dots">
+              <circle cx="108" cy="62" r="4" data-hub="Rogers Park"/>
+              <circle cx="120" cy="108" r="4" data-hub="Lincoln Park"/>
+              <circle cx="102" cy="150" r="4" data-hub="The Loop"/>
+              <circle cx="86"  cy="192" r="4" data-hub="Englewood"/>
+              <circle cx="138" cy="200" r="4" data-hub="South Shore"/>
+              <circle cx="70"  cy="120" r="4" data-hub="Humboldt Park"/>
+            </g>
+          </svg>
+          <ul class="hub-list">
+            <li><span class="dot amber"></span> Rogers Park</li>
+            <li><span class="dot amber"></span> Humboldt Park</li>
+            <li><span class="dot amber"></span> The Loop</li>
+            <li><span class="dot amber"></span> Englewood</li>
+            <li><span class="dot amber"></span> South Shore</li>
+            <li><span class="dot amber"></span> Lincoln Park</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- LEGACY / FOUNDERS -->
+    <section class="legacy" id="legacy" aria-labelledby="legacyHeading">
+      <div class="wrap legacy-grid">
+        <div class="legacy-media">
+          <img src="assets/img/walders-portrait.png" alt="Dr. Joseph and Elizabeth Walder, founders of the Walder Foundation" />
+          <figcaption>Dr. Joseph &amp; Elizabeth Walder</figcaption>
+        </div>
+        <div class="legacy-copy">
+          <p class="eyebrow small">Legacy &amp; Values</p>
+          <h2 class="display-sm" id="legacyHeading">A family foundation shaped by curiosity and service.</h2>
+          <p>
+            The Walder Foundation was established in 2018 by Dr. Joseph Walder and Elizabeth Walder —
+            a scientist and a community leader whose life's work centered curiosity, faith, and giving back.
+            Today, under Elizabeth Walder's stewardship, the foundation continues to reflect their
+            Orthodox Jewish values of humility and service, while placing grantee voices at the center
+            of every chapter we write next.
+          </p>
+          <a class="link strong" href="#">Read the full Legacy &amp; Values →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section class="news" id="news" aria-labelledby="newsHeading">
+      <div class="wrap">
+        <header class="section-head row">
+          <div>
+            <p class="eyebrow small">News &amp; Press</p>
+            <h2 id="newsHeading" class="display-sm">What we're learning.</h2>
+          </div>
+          <a class="btn btn-outline" href="#">All stories</a>
+        </header>
+
+        <div class="news-grid">
+          <a class="news-card" href="#">
+            <p class="news-date">April 2026</p>
+            <h3>Investing in the future of the arts: 19 Chicago organizations, $3M in capacity-building grants</h3>
+            <p class="news-excerpt">Unrestricted funding and shared services, not one-off project money, is how we're answering the post-pandemic arts economy.</p>
+          </a>
+          <a class="news-card" href="#">
+            <p class="news-date">March 2026</p>
+            <h3>Measuring what pipes, pumps, and liters can't</h3>
+            <p class="news-excerpt">The WISE Scales translate lived water insecurity into policy-grade data. Three national health systems have now adopted them.</p>
+          </a>
+          <a class="news-card" href="#">
+            <p class="news-date">February 2026</p>
+            <h3>Art at the center: equity, care, and transformation</h3>
+            <p class="news-excerpt">A new cohort of Chicago arts leaders on what an artist-first workforce strategy actually looks like.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter" aria-labelledby="newsletterHeading">
+      <div class="wrap newsletter-inner">
+        <div>
+          <h2 id="newsletterHeading" class="display-xs">Vitality Chicago · Our monthly dispatch</h2>
+          <p>Reports, podcast episodes, and field notes from our grantees — delivered once a month. No fundraising asks.</p>
+        </div>
+        <form class="signup" onsubmit="event.preventDefault(); this.querySelector('[type=submit]').textContent='Thank you';">
+          <label for="email" class="sr-only">Email address</label>
+          <input id="email" type="email" required placeholder="you@organization.org" />
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ACCESSIBILITY / SUSTAINABILITY DOCK -->
+  <div class="a11y-dock" role="region" aria-label="Accessibility and sustainability options">
+    <button class="dock-trigger" id="dockTrigger" aria-expanded="false" aria-controls="dockPanel" title="Accessibility &amp; Sustainability">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="5" r="2" fill="currentColor"/><path d="M4 8h16M10 8v4l-3 8M14 8v4l3 8M9 12h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span class="sr-only">Open accessibility and sustainability options</span>
+    </button>
+    <div class="dock-panel" id="dockPanel" hidden>
+      <h3>Your experience</h3>
+      <label class="toggle">
+        <input type="checkbox" id="lowStim" />
+        <span class="toggle-ui"></span>
+        <span class="toggle-label">Low-Stimulus mode <small>Reduces motion and visual density</small></span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="ecoMode" />
+        <span class="toggle-ui"></span>
+        <span class="toggle-label">Sustainable mode <small>Serves lightweight images &amp; disables auto-motion</small></span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="contrastMode" />
+        <span class="toggle-ui"></span>
+        <span class="toggle-label">High contrast</span>
+      </label>
+      <div class="lang-row">
+        <label for="langSel">Language</label>
+        <select id="langSel">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="he">עברית</option>
+          <option value="pl">Polski</option>
+        </select>
+      </div>
+      <p class="dock-note">
+        Hosted on renewable-powered servers · Carbon offset certified · WCAG 2.2 AA.
+        <a href="#">Read our digital ethics</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="foot-brand">
+        <img src="assets/img/walder-logo-white.png" alt="Walder Foundation" />
+        <p class="tagline">Powering a sustainable future<sup>®</sup></p>
+        <p class="addr">Chicago, Illinois · United States</p>
+      </div>
+      <nav aria-label="Footer: Our Work">
+        <h4>Our Work</h4>
+        <ul>
+          <li><a href="#">Science Innovation</a></li>
+          <li><a href="#">Environmental Sustainability</a></li>
+          <li><a href="#">Performing Arts</a></li>
+          <li><a href="#">Migration &amp; Immigrant Communities</a></li>
+          <li><a href="#">Jewish Life</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Footer: About">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">The Walders</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Grantmaking Practices</a></li>
+          <li><a href="#">Funding Priorities</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Footer: Engage">
+        <h4>Engage</h4>
+        <ul>
+          <li><a href="#">News &amp; Blog</a></li>
+          <li><a href="#">In the Press</a></li>
+          <li><a href="#">Vitality Chicago Podcast</a></li>
+          <li><a href="#">Idea Lab</a></li>
+          <li><a href="#">Grantee Portal</a></li>
+        </ul>
+      </nav>
+      <div class="foot-social">
+        <h4>Follow</h4>
+        <ul class="socials">
+          <li><a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 4h4v4H4zM4 10h4v10H4zM10 10h4v2c.8-1.6 2.5-2.4 4.4-2.4C21 9.6 22 11 22 14v6h-4v-5.4c0-1.4-.4-2.4-1.8-2.4S14 13.2 14 14.6V20h-4z"/></svg></a></li>
+          <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a></li>
+          <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13 22v-9h3l.5-4H13V6.5c0-1.2.3-2 2-2h2V1h-3c-3 0-5 1.8-5 5v3H6v4h3v9z"/></svg></a></li>
+          <li><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-strip">
+      <div class="wrap foot-strip-inner">
+        <p>© 2026 Walder Foundation. All rights reserved.</p>
+        <ul class="meta-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Accessibility Statement</a></li>
+          <li><span class="eco-badge" title="This page is served from renewable-powered hosting.">Eco-hosted</span></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Strategy · Walder Foundation 2026 Digital Rebuild</title>
+  <meta name="description" content="The marketing, platform, and economics case for rebuilding walderfoundation.org as an AI-built, Netlify-hosted, SEO + AEO-optimized experience." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/img/walder-logo-blue.jpg" />
+  <style>
+    /* Strategy-page–specific augmentations */
+    .sg-hero {
+      position: relative; isolation: isolate;
+      padding: 160px 0 120px; color: #fff;
+      background:
+        radial-gradient(1100px 500px at 80% 10%, rgba(212,162,74,0.18), transparent 60%),
+        radial-gradient(900px 500px at 10% 100%, rgba(26,58,108,0.6), transparent 55%),
+        linear-gradient(180deg, #071836 0%, #0e2547 100%);
+      overflow: hidden;
+    }
+    .sg-hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(0deg,  rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 50%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 50%, transparent 85%);
+      z-index: -1;
+    }
+    .sg-hero .eyebrow { color: var(--amber-soft); }
+    .sg-hero h1 { color: #fff; max-width: 18ch; margin: 18px 0 22px; }
+    .sg-hero p.lede {
+      max-width: 68ch; color: rgba(255,255,255,0.84);
+      font-size: 1.15rem; line-height: 1.55;
+    }
+    .sg-metrics {
+      margin-top: 48px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
+      padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .sg-metrics strong {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 2.1rem; color: #fff; display: block;
+    }
+    .sg-metrics span {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem; display: block; margin-top: 4px;
+    }
+    @media (max-width: 800px) { .sg-metrics { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Pull-quote / Positioning block */
+    .sg-positioning {
+      padding: 110px 0; background: var(--ivory);
+    }
+    .sg-positioning-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: start;
+    }
+    .sg-positioning h2 { margin-bottom: 18px; }
+    .sg-diagnosis {
+      display: grid; gap: 18px;
+    }
+    .sg-point {
+      padding: 22px 24px;
+      background: #fff;
+      border-left: 3px solid var(--amber);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .sg-point h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.15rem; color: var(--navy-deep); margin-bottom: 6px;
+    }
+    .sg-point p { color: var(--ink-soft); font-size: 0.98rem; }
+    @media (max-width: 900px) { .sg-positioning-grid { grid-template-columns: 1fr; gap: 28px; } }
+
+    /* Strategy pillars */
+    .sg-pillars { padding: 110px 0; background: #fff; }
+    .sg-pillar-grid {
+      display: grid; gap: 22px;
+      grid-template-columns: repeat(2, 1fr);
+      margin-top: 24px;
+    }
+    .sg-pillar {
+      padding: 32px 30px;
+      border-radius: var(--radius);
+      background: var(--ivory);
+      border: 1px solid var(--rule);
+      transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+    }
+    .sg-pillar:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .sg-pillar .sg-num {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.4rem; color: var(--amber);
+      display: inline-block;
+      margin-bottom: 14px;
+      padding-bottom: 6px; border-bottom: 2px solid var(--amber);
+    }
+    .sg-pillar h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.35rem; font-weight: 500; color: var(--navy-deep);
+      margin-bottom: 10px;
+    }
+    .sg-pillar p { color: var(--ink-soft); font-size: 0.98rem; }
+    .sg-pillar ul { margin-top: 14px; display: grid; gap: 8px; }
+    .sg-pillar li {
+      padding-left: 22px; position: relative;
+      color: var(--ink-soft); font-size: 0.93rem;
+    }
+    .sg-pillar li::before {
+      content: "→"; position: absolute; left: 0; top: 0;
+      color: var(--amber); font-weight: 700;
+    }
+    @media (max-width: 900px) { .sg-pillar-grid { grid-template-columns: 1fr; } }
+
+    /* Platform comparison */
+    .sg-platform { padding: 110px 0; background: var(--navy-ink); color: #fff; }
+    .sg-platform .section-head h2 { color: #fff; }
+    .sg-compare {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+      margin-top: 28px;
+    }
+    .sg-compare-card {
+      padding: 32px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .sg-compare-card.pro {
+      background: linear-gradient(160deg, rgba(212,162,74,0.18) 0%, rgba(255,255,255,0.04) 60%);
+      border-color: rgba(212,162,74,0.4);
+    }
+    .sg-compare-tag {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.22em;
+      color: rgba(255,255,255,0.6); font-weight: 600; margin-bottom: 12px;
+    }
+    .sg-compare-card.pro .sg-compare-tag { color: var(--amber-soft); }
+    .sg-compare-card h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.5rem; font-weight: 500; margin-bottom: 20px;
+    }
+    .sg-compare-list { display: grid; gap: 14px; }
+    .sg-compare-list li {
+      padding-left: 30px; position: relative;
+      color: rgba(255,255,255,0.82); font-size: 0.98rem;
+    }
+    .sg-compare-list li::before {
+      content: ""; position: absolute; left: 0; top: 4px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: rgba(255,255,255,0.08); color: #fff;
+      display: grid; place-items: center;
+    }
+    .sg-compare-card.con .sg-compare-list li::before {
+      content: "–"; background: rgba(255,255,255,0.08); padding-bottom: 2px; font-size: 0.75rem; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sg-compare-card.pro .sg-compare-list li::before {
+      content: "✓"; background: var(--amber); color: var(--navy-deep); font-size: 0.72rem; font-weight: 700;
+    }
+    @media (max-width: 800px) { .sg-compare { grid-template-columns: 1fr; } }
+
+    .sg-stack {
+      margin-top: 32px;
+      padding: 22px 24px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 12px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.9rem; color: rgba(255,255,255,0.78);
+      line-height: 1.8;
+    }
+    .sg-stack .hl { color: var(--amber-soft); }
+
+    /* Claude / AI workflow */
+    .sg-claude { padding: 110px 0; background: var(--ivory); }
+    .sg-claude-grid {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: start;
+    }
+    .sg-workflow { display: grid; gap: 14px; }
+    .sg-step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 16px; align-items: start;
+      padding: 18px 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .sg-step-n {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--navy); color: #fff;
+      display: grid; place-items: center;
+      font-family: "Fraunces", Georgia, serif; font-size: 1.1rem;
+    }
+    .sg-step h4 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.05rem; color: var(--navy-deep); margin-bottom: 4px;
+    }
+    .sg-step p { color: var(--ink-soft); font-size: 0.93rem; }
+    .sg-maintain {
+      padding: 28px;
+      background: var(--navy-ink); color: #fff;
+      border-radius: var(--radius);
+    }
+    .sg-maintain h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.35rem; font-weight: 500; margin-bottom: 16px;
+    }
+    .sg-maintain ul { display: grid; gap: 12px; }
+    .sg-maintain li {
+      padding-left: 26px; position: relative;
+      color: rgba(255,255,255,0.82); font-size: 0.93rem;
+    }
+    .sg-maintain li::before {
+      content: "◆"; position: absolute; left: 0; top: 0;
+      color: var(--amber);
+    }
+    @media (max-width: 900px) { .sg-claude-grid { grid-template-columns: 1fr; gap: 28px; } }
+
+    /* SEO / AEO */
+    .sg-seo { padding: 110px 0; background: #fff; }
+    .sg-seo-split {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+      margin-top: 24px;
+    }
+    .sg-seo-card {
+      padding: 32px;
+      border-radius: var(--radius);
+      background: var(--ivory);
+      border: 1px solid var(--rule);
+    }
+    .sg-seo-card h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.35rem; font-weight: 500; color: var(--navy-deep);
+      margin-bottom: 8px;
+    }
+    .sg-seo-card .sg-seo-tag {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      background: var(--navy); color: #fff;
+      font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+      font-weight: 700; margin-bottom: 14px;
+    }
+    .sg-seo-card ul { display: grid; gap: 10px; margin-top: 14px; }
+    .sg-seo-card li {
+      padding-left: 22px; position: relative;
+      color: var(--ink-soft); font-size: 0.95rem;
+    }
+    .sg-seo-card li::before {
+      content: ""; position: absolute; left: 0; top: 8px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--amber);
+    }
+    @media (max-width: 800px) { .sg-seo-split { grid-template-columns: 1fr; } }
+
+    /* Economics / Cost */
+    .sg-econ {
+      padding: 120px 0; color: #fff;
+      background:
+        radial-gradient(900px 500px at 80% 0%, rgba(212,162,74,0.14), transparent 60%),
+        linear-gradient(180deg, #071836, #0e2547);
+      position: relative; overflow: hidden;
+    }
+    .sg-econ .section-head h2 { color: #fff; }
+    .sg-sitemap {
+      margin-top: 28px;
+      padding: 26px 28px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+    }
+    .sg-sitemap h3 {
+      font-family: "Fraunces", Georgia, serif; font-size: 1.25rem;
+      font-weight: 500; margin-bottom: 14px; color: var(--amber-soft);
+    }
+    .sg-sitemap-rows { display: grid; gap: 10px; }
+    .sg-sitemap-row {
+      display: grid; grid-template-columns: 2fr 3fr auto;
+      gap: 16px; align-items: center; padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.94rem;
+    }
+    .sg-sitemap-row:last-child { border-bottom: 0; }
+    .sg-sitemap-row strong { color: #fff; }
+    .sg-sitemap-row em { color: rgba(255,255,255,0.65); font-style: normal; }
+    .sg-sitemap-row .count {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.3rem; color: var(--amber-soft);
+    }
+
+    .sg-benchmarks {
+      margin-top: 40px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .sg-bench {
+      padding: 24px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .sg-bench-name {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.16em;
+      color: var(--amber-soft); font-weight: 600; margin-bottom: 8px;
+    }
+    .sg-bench-cost {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.8rem; font-weight: 500; color: #fff;
+      line-height: 1; margin-bottom: 6px;
+    }
+    .sg-bench-note { color: rgba(255,255,255,0.6); font-size: 0.82rem; }
+    @media (max-width: 1000px) { .sg-benchmarks { grid-template-columns: repeat(2, 1fr); } }
+
+    .sg-quote {
+      margin-top: 36px; padding: 28px 30px;
+      background: rgba(212,162,74,0.08);
+      border-left: 3px solid var(--amber);
+      border-radius: 0 12px 12px 0;
+    }
+    .sg-quote p {
+      color: rgba(255,255,255,0.82);
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.15rem; line-height: 1.5;
+      font-style: italic;
+    }
+    .sg-quote .src {
+      display: block; margin-top: 8px;
+      color: var(--amber-soft); font-size: 0.82rem; font-style: normal; letter-spacing: 0.1em;
+      text-transform: uppercase; font-family: "Inter", sans-serif;
+    }
+
+    .sg-estimate {
+      margin-top: 48px;
+      padding: 44px 44px 40px;
+      background: linear-gradient(140deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid var(--amber);
+      border-radius: var(--radius-lg);
+      position: relative;
+    }
+    .sg-estimate::before {
+      content: "Our Estimate";
+      position: absolute; top: -14px; left: 32px;
+      background: var(--amber); color: var(--navy-deep);
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700;
+    }
+    .sg-est-grid {
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px;
+      align-items: center;
+    }
+    .sg-est-big {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 500; line-height: 1; color: #fff;
+    }
+    .sg-est-big .strike {
+      display: inline-block;
+      color: rgba(255,255,255,0.35);
+      text-decoration: line-through;
+      text-decoration-color: var(--amber);
+      font-size: 0.5em; margin-right: 14px; vertical-align: middle;
+    }
+    .sg-est-sub {
+      color: rgba(255,255,255,0.72); margin-top: 10px; font-size: 1rem;
+    }
+    .sg-est-list { display: grid; gap: 12px; }
+    .sg-est-list li {
+      display: grid; grid-template-columns: 1fr auto; gap: 20px;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.14);
+      color: rgba(255,255,255,0.84); font-size: 0.93rem;
+    }
+    .sg-est-list li strong {
+      color: #fff; font-family: "Fraunces", Georgia, serif; font-weight: 500;
+    }
+    @media (max-width: 900px) { .sg-est-grid { grid-template-columns: 1fr; gap: 24px; } }
+
+    /* Timeline */
+    .sg-timeline { padding: 110px 0; background: var(--ivory); }
+    .sg-phases {
+      margin-top: 32px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+      position: relative;
+    }
+    .sg-phase {
+      padding: 22px;
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--rule);
+      position: relative;
+      transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+    }
+    .sg-phase:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .sg-phase-week {
+      display: inline-block;
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.18em;
+      color: var(--amber); font-weight: 700; margin-bottom: 8px;
+    }
+    .sg-phase h4 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.1rem; font-weight: 500; color: var(--navy-deep);
+      margin-bottom: 8px;
+    }
+    .sg-phase p { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.45; }
+    @media (max-width: 900px) { .sg-phases { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .sg-phases { grid-template-columns: 1fr; } }
+
+    /* CTA */
+    .sg-cta { padding: 110px 0; background: var(--navy); color: #fff; text-align: center; }
+    .sg-cta h2 { color: #fff; margin-bottom: 14px; max-width: 20ch; margin-inline: auto; }
+    .sg-cta p { color: rgba(255,255,255,0.78); max-width: 58ch; margin: 0 auto 24px; font-size: 1.08rem; }
+    .sg-cta-actions {
+      display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+    }
+    .sg-cta .btn-primary { background: var(--amber); color: var(--navy-deep); }
+    .sg-cta .btn-primary:hover { background: #fff; }
+
+    /* Back link / inline banner */
+    .sg-banner {
+      background: var(--navy-ink); color: #fff; padding: 10px 0;
+      font-size: 0.82rem;
+    }
+    .sg-banner-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      flex-wrap: wrap;
+    }
+    .sg-banner a { color: var(--amber-soft); border-bottom: 1px solid rgba(240,216,163,0.4); padding-bottom: 2px; }
+    .sg-banner a:hover { color: #fff; border-color: #fff; }
+
+    /* Smaller reveal */
+    .reveal-sm { opacity: 0; transform: translateY(14px); transition: opacity 550ms var(--ease), transform 550ms var(--ease); }
+    .reveal-sm.is-in { opacity: 1; transform: none; }
+  </style>
+</head>
+<body data-theme="light" data-motion="full" data-stimulus="full">
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Banner back to home -->
+  <div class="sg-banner">
+    <div class="wrap sg-banner-inner">
+      <span>This is the strategy &amp; economics brief for the rebuild shown at <a href="index.html">walderfoundation.org (concept)</a>.</span>
+      <a href="index.html">← Back to the homepage concept</a>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Walder Foundation — Home">
+        <img src="assets/img/walder-logo-blue.jpg" alt="" class="brand-mark" />
+        <span class="sr-only">Walder Foundation</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#opportunity">Opportunity</a></li>
+          <li><a href="#strategy">Strategy</a></li>
+          <li><a href="#platform">Platform</a></li>
+          <li><a href="#claude">Build with Claude</a></li>
+          <li><a href="#seo">SEO &amp; AEO</a></li>
+          <li><a href="#economics">Economics</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="index.html">View the Concept</a>
+        <a class="btn btn-primary" href="#cta">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="sg-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="dot"></span> 2026 Digital Rebuild · Strategy Brief</p>
+        <h1 class="display">A smarter platform for a serious foundation.</h1>
+        <p class="lede">
+          The Walder Foundation runs a globally relevant portfolio on a website that reads as a
+          Squarespace template. This brief shows the marketing story, the platform shift, the AI-powered
+          build method, and what a peer-quality redesign now costs — with the AI discount that didn't
+          exist the last time MacArthur or Bloomberg rebuilt theirs.
+        </p>
+        <div class="sg-metrics">
+          <div><strong>177</strong><span>URLs in the current sitemap</span></div>
+          <div><strong>5</strong><span>Program pillars to tell well</span></div>
+          <div><strong>~85%</strong><span>Est. cost reduction vs. peers, using AI</span></div>
+          <div><strong>8–10 wks</strong><span>From kickoff to production launch</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE OPPORTUNITY -->
+    <section class="sg-positioning" id="opportunity" aria-labelledby="oppHeading">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow small">The Opportunity</p>
+          <h2 id="oppHeading" class="display-sm">A legacy brand trapped in a legacy template.</h2>
+          <p class="section-sub">
+            Walder's work is peer to MacArthur, Bloomberg Philanthropies, and the Chicago Community Trust.
+            Its website is not. Four diagnostic gaps — and the upside of closing each.
+          </p>
+        </header>
+
+        <div class="sg-positioning-grid">
+          <div>
+            <h3 class="display-xs" style="color: var(--navy-deep); margin-bottom:14px;">Today</h3>
+            <p style="color: var(--ink-soft); margin-bottom:14px;">
+              A news-post architecture. Founder-centric messaging above grantee impact.
+              Static, text-heavy, and shaped by the constraints of a DIY CMS.
+              Great for a launch in 2018 — undersized for a foundation now shaping policy,
+              research, and Chicago's arts economy.
+            </p>
+            <p style="color: var(--ink-soft);">
+              The rebuild reframes every page around one question: <em>what does this do for the reader, the grantee, and the public?</em>
+            </p>
+          </div>
+          <div class="sg-diagnosis">
+            <div class="sg-point">
+              <h3>01 · Donor-as-hero, not community-as-hero</h3>
+              <p>Founder bios and values lead. Peer foundations have moved to grantee-led narratives — it reads as more rigorous, more trustworthy, and more fundable at scale.</p>
+            </div>
+            <div class="sg-point">
+              <h3>02 · Invitation-only reads as gatekept</h3>
+              <p>"We don't accept unsolicited proposals" shouldn't be a closed door. Peer funders turn it into an open Idea Lab, a Funding Navigator, and a transparent lifecycle.</p>
+            </div>
+            <div class="sg-point">
+              <h3>03 · Impact told in paragraphs, not data</h3>
+              <p>Walder funds CRISPR, WISE Scales, and a $3M arts capacity cohort. That deserves the Bloomberg-style dashboard treatment, not a blog post.</p>
+            </div>
+            <div class="sg-point">
+              <h3>04 · Squarespace ceiling on performance and SEO</h3>
+              <p>Page speed, structured data, and AI-answer-engine surfacing are all capped by the template. A hand-authored, Netlify-served site removes every one of those ceilings.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE STRATEGY -->
+    <section class="sg-pillars" id="strategy" aria-labelledby="stratHeading">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow small">The Strategy</p>
+          <h2 id="stratHeading" class="display-sm">Four moves that reposition the foundation.</h2>
+          <p class="section-sub">
+            Drawn from the "Impact Mosaic" strategy brief. Each move corresponds to measurable signals
+            — share-of-voice, organic traffic, inbound partner interest, and funder co-investment.
+          </p>
+        </header>
+
+        <div class="sg-pillar-grid">
+          <div class="sg-pillar">
+            <span class="sg-num">01</span>
+            <h3>Shift from founder-centric to community-centric storytelling</h3>
+            <p>The Walders remain. The way we lead with them changes. Grantee voices rise to the homepage; founder legacy moves to a dedicated Legacy &amp; Values page that honors Orthodox Jewish values of humility and service.</p>
+            <ul>
+              <li>60-second "Perspectives" micro-docs from scientists, artists, and neighbors</li>
+              <li>Authentic, documentary-style imagery — not staged stock</li>
+              <li>Featured voices drawn from real 2025 grantees: Bailey Lab, Sera Young, DePaul Asylum Clinic, Solu Englewood</li>
+            </ul>
+          </div>
+
+          <div class="sg-pillar">
+            <span class="sg-num">02</span>
+            <h3>Turn "invitation-only" into a Partner Engagement Journey</h3>
+            <p>A gatekeeper's "no" becomes a catalyst's "here's how we can still work together." Value for everyone who lands on the page, whether we fund them or not.</p>
+            <ul>
+              <li>The Idea Lab — pitch in 2 minutes, enter the Landscape Analysis</li>
+              <li>The Funding Navigator — curated map of peer Chicago funders</li>
+              <li>Grantmaking Lifecycle — a legible process, demystified</li>
+              <li>Walder Portal — grantee-only community of practice</li>
+            </ul>
+          </div>
+
+          <div class="sg-pillar">
+            <span class="sg-num">03</span>
+            <h3>Publish impact as data, not prose</h3>
+            <p>The Impact Commons is our public "By the Numbers." Every metric is clickable — it drills into the grantees, institutions, and neighborhoods behind the number. Funded by measurement, not storytelling alone.</p>
+            <ul>
+              <li>$12.5M in arts grants · 150+ Chicago orgs</li>
+              <li>4.2M people reached by WISE Scales · 5 Great Lakes partners</li>
+              <li>$25M in Jewish education capital · 3 campuses</li>
+              <li>18,000 legal consultations · 24 hubs</li>
+              <li>36 Biota postdoctoral fellows · 12 research institutions</li>
+            </ul>
+          </div>
+
+          <div class="sg-pillar">
+            <span class="sg-num">04</span>
+            <h3>Treat the foundation as a knowledge hub, not a grantmaker</h3>
+            <p>The WISE Scales, Platform Awards methodologies, and arts capacity playbooks become open-access resources. The foundation's authority compounds — and so does its inbound traffic from researchers, journalists, and peer funders.</p>
+            <ul>
+              <li>"Vitality Chicago" podcast &amp; editorial channel</li>
+              <li>Microsites for WISE, Biota, and Platform programs</li>
+              <li>Digital Accelerator–style capacity support for grantees</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATFORM SHIFT -->
+    <section class="sg-platform" id="platform" aria-labelledby="platformHeading">
+      <div class="wrap">
+        <header class="section-head light">
+          <p class="eyebrow small">Platform Shift</p>
+          <h2 id="platformHeading" class="display-sm">Leaving Squarespace. Arriving on Netlify.</h2>
+          <p class="section-sub light">
+            Squarespace got Walder launched. It will not get Walder to peer parity. The new stack is
+            hand-authored HTML/CSS/JS, served on Netlify's global CDN, with content managed through
+            a lightweight headless CMS.
+          </p>
+        </header>
+
+        <div class="sg-compare">
+          <div class="sg-compare-card con">
+            <p class="sg-compare-tag">Squarespace (today)</p>
+            <h3>Template-bound &amp; rented.</h3>
+            <ul class="sg-compare-list">
+              <li>Lighthouse scores capped by theme bloat — mobile performance suffers</li>
+              <li>Limited structured data / schema, which hurts SEO &amp; AI-answer engines</li>
+              <li>Custom interactions (dashboards, maps, intent search) fight the platform</li>
+              <li>No first-class version control, CI/CD, or preview deploys</li>
+              <li>Accessibility &amp; eco-mode behaviors grafted on, not native</li>
+              <li>~$36/month ceiling disguises real cost: dev friction and brand dilution</li>
+              <li>Vendor lock-in: content export is partial, redesign means re-platforming</li>
+            </ul>
+          </div>
+
+          <div class="sg-compare-card pro">
+            <p class="sg-compare-tag">HTML + Netlify (tomorrow)</p>
+            <h3>Owned, fast, peer-grade.</h3>
+            <ul class="sg-compare-list">
+              <li>100/100 Lighthouse achievable on core pages — peer benchmark parity</li>
+              <li>Full JSON-LD schema (Organization, NewsArticle, VideoObject, Person) for rich results</li>
+              <li>First-class custom interactions: Impact Commons, Chicago map, Intent Search</li>
+              <li>Git-based workflow, preview URLs per commit, one-click rollback</li>
+              <li>WCAG 2.2 AA baked into components, not added at QA</li>
+              <li>Netlify Edge functions enable A/B testing, personalization, localization</li>
+              <li>Carbon-aware hosting — real eco-credentials, not a badge</li>
+              <li>Content editable by the team through a headless CMS (Decap or Sanity) sitting on top of Git</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sg-stack">
+          <span class="hl">Front-end</span>: Semantic HTML · modular CSS · vanilla TS for islands of interactivity<br />
+          <span class="hl">Hosting</span>: Netlify (global CDN · preview deploys · HTTPS · DDoS protection)<br />
+          <span class="hl">Content</span>: Decap CMS or Sanity headless (editors see a familiar form; content lives in Git)<br />
+          <span class="hl">Search</span>: Pagefind (static-site search, zero runtime cost)<br />
+          <span class="hl">Analytics</span>: Plausible or Fathom (GDPR-compliant, cookieless)<br />
+          <span class="hl">Media</span>: Cloudinary for grantee photo/video pipeline<br />
+          <span class="hl">Forms</span>: Netlify Forms + reCAPTCHA · outbound to HubSpot or Airtable
+        </div>
+      </div>
+    </section>
+
+    <!-- CLAUDE / AI WORKFLOW -->
+    <section class="sg-claude" id="claude" aria-labelledby="claudeHeading">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow small">Built &amp; maintained with Claude</p>
+          <h2 id="claudeHeading" class="display-sm">The unfair advantage Walder's peers didn't have.</h2>
+          <p class="section-sub">
+            MacArthur, Bloomberg, and the Chicago Community Trust rebuilt before AI-native engineering
+            was real. We get to build after. That shows up in speed, quality, and cost.
+          </p>
+        </header>
+
+        <div class="sg-claude-grid">
+          <div class="sg-workflow">
+            <div class="sg-step">
+              <div class="sg-step-n">1</div>
+              <div>
+                <h4>Strategy → prompts</h4>
+                <p>The brief you're reading now becomes the source of truth Claude references. Every page, component, and data point traces back to it.</p>
+              </div>
+            </div>
+            <div class="sg-step">
+              <div class="sg-step-n">2</div>
+              <div>
+                <h4>Design system as code</h4>
+                <p>Claude authors tokens (colors, typography, spacing) and components (hero, mosaic, impact cards) in one pass, consistent across 177 pages.</p>
+              </div>
+            </div>
+            <div class="sg-step">
+              <div class="sg-step-n">3</div>
+              <div>
+                <h4>Page generation at scale</h4>
+                <p>News and press archive (145 pages) generated from structured content + a single template — no copy-paste, no CMS drift.</p>
+              </div>
+            </div>
+            <div class="sg-step">
+              <div class="sg-step-n">4</div>
+              <div>
+                <h4>Accessibility + SEO, by default</h4>
+                <p>Claude applies WCAG 2.2 AA, structured data, OpenGraph, and AEO-friendly question-answer markup as it writes, not after.</p>
+              </div>
+            </div>
+            <div class="sg-step">
+              <div class="sg-step-n">5</div>
+              <div>
+                <h4>Review loops &amp; QA</h4>
+                <p>Claude reviews its own work against the brief, runs accessibility audits, and generates test plans — then a human approves.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="sg-maintain">
+            <h3>Ongoing maintenance, reimagined</h3>
+            <ul>
+              <li>New grantee story? One prompt, one preview deploy, one approval</li>
+              <li>Quarterly Impact Commons refresh? Claude reads the data file and updates the charts</li>
+              <li>Annual report microsite? Spun up in a week, not a quarter</li>
+              <li>Language expansion (Spanish, Hebrew)? Claude drafts, human editors proof</li>
+              <li>Every change is a git commit — reviewable, reversible, auditable</li>
+              <li>Foundation team trained on "prompting the site" — no agency dependency</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO / AEO -->
+    <section class="sg-seo" id="seo" aria-labelledby="seoHeading">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow small">Findability in 2026</p>
+          <h2 id="seoHeading" class="display-sm">Optimized for search — and for the AI engines search now competes with.</h2>
+          <p class="section-sub">
+            Half of discovery journeys now start inside ChatGPT, Claude, Perplexity, and Google's AI Overviews.
+            The rebuild is engineered for both traditional SEO and emerging AEO (Answer Engine Optimization).
+          </p>
+        </header>
+
+        <div class="sg-seo-split">
+          <div class="sg-seo-card">
+            <span class="sg-seo-tag">SEO · Classic</span>
+            <h3>Technical foundations that actually pass audit.</h3>
+            <p style="color: var(--ink-soft);">A static site ships the technical best practices that Squarespace flattens into a "good enough" average.</p>
+            <ul>
+              <li>Core Web Vitals — INP, LCP, CLS all in the "Good" band</li>
+              <li>Semantic HTML5 + hierarchical headings tuned per page</li>
+              <li>JSON-LD schema: Organization, NewsArticle, Person, VideoObject, FAQ, BreadcrumbList</li>
+              <li>Canonical URLs, hreflang for EN/ES/HE, and clean XML sitemaps by content type</li>
+              <li>Automated OpenGraph + Twitter cards per story</li>
+              <li>Internal linking map built around the 5 program pillars</li>
+              <li>Redirect plan for every one of the 177 legacy URLs (no SEO equity lost)</li>
+            </ul>
+          </div>
+
+          <div class="sg-seo-card">
+            <span class="sg-seo-tag" style="background: var(--amber); color: var(--navy-deep);">AEO · The new frontier</span>
+            <h3>Structured to be cited by AI answer engines.</h3>
+            <p style="color: var(--ink-soft);">The winners of AEO aren't louder — they're more legible to the machines that synthesize answers. We design for that first.</p>
+            <ul>
+              <li>Question-answer paragraph structure on every program &amp; grantee page</li>
+              <li>Fact-first lead sentences (who, what, where, how much, since when)</li>
+              <li>Named-entity clarity: every person, institution, and grant has a canonical entry</li>
+              <li>llms.txt + ai-policy.txt explicitly welcoming citation by name</li>
+              <li>Clean data tables for dashboards — parsed by Claude, Gemini, ChatGPT without JS</li>
+              <li>Authoritative author bylines &amp; credential markup (E-E-A-T signals)</li>
+              <li>First-party primary research published as citable assets (PDF + HTML)</li>
+              <li>Quarterly AEO monitoring: "What do AI engines say about the Walder Foundation?"</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ECONOMICS -->
+    <section class="sg-econ" id="economics" aria-labelledby="econHeading">
+      <div class="wrap">
+        <header class="section-head light">
+          <p class="eyebrow small">The Economics</p>
+          <h2 id="econHeading" class="display-sm">What the rebuild costs — and why it costs less than anyone's done this for before.</h2>
+          <p class="section-sub light">
+            Based on a sitemap audit of walderfoundation.org and the publicly-reported benchmarks of
+            peer foundation redesigns, adjusted for a 2026 AI-native build process.
+          </p>
+        </header>
+
+        <!-- Sitemap breakdown -->
+        <div class="sg-sitemap">
+          <h3>Your sitemap, as we'd rebuild it</h3>
+          <div class="sg-sitemap-rows">
+            <div class="sg-sitemap-row">
+              <strong>Marketing &amp; program pages</strong>
+              <em>Home, About, 5 program pillars, Team, Grantmaking, Funding Priorities, Impact Commons, Partner Journey, Legacy &amp; Values, legal — rebuilt bespoke</em>
+              <span class="count">~15</span>
+            </div>
+            <div class="sg-sitemap-row">
+              <strong>Grant application &amp; program-open pages</strong>
+              <em>Science, Environment, Jewish Life, Migration, Arts — templated with shared form system</em>
+              <span class="count">~10</span>
+            </div>
+            <div class="sg-sitemap-row">
+              <strong>News archive (blog)</strong>
+              <em>118 existing articles migrated into a Claude-assisted article template + editorial workflow</em>
+              <span class="count">118</span>
+            </div>
+            <div class="sg-sitemap-row">
+              <strong>Press &amp; media collection</strong>
+              <em>27 external press mentions migrated into a lightweight "In the Press" template</em>
+              <span class="count">27</span>
+            </div>
+            <div class="sg-sitemap-row">
+              <strong>Utility &amp; legal</strong>
+              <em>Privacy, Terms, Thank-you, Stay Connected, Newsletter Archive</em>
+              <span class="count">7</span>
+            </div>
+            <div class="sg-sitemap-row">
+              <strong>Total URLs to migrate or author</strong>
+              <em>With redirects from every legacy URL — zero SEO equity lost</em>
+              <span class="count">177</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Peer benchmarks -->
+        <h3 style="font-family: 'Fraunces', serif; font-size: 1.5rem; color: #fff; margin-top: 48px; margin-bottom: 6px;">What peer foundations spent</h3>
+        <p style="color: rgba(255,255,255,0.68); font-size: 0.95rem; max-width: 68ch;">
+          Publicly reported or credibly estimated investment in foundation website rebuilds.
+          These are pre-AI-native budgets — the last time any of them rebuilt, Claude did not exist.
+        </p>
+        <div class="sg-benchmarks">
+          <div class="sg-bench">
+            <p class="sg-bench-name">MacArthur Foundation</p>
+            <p class="sg-bench-cost">$750K–$1.2M</p>
+            <p class="sg-bench-note">Multi-year research-driven redesign; audience-centric overhaul.</p>
+          </div>
+          <div class="sg-bench">
+            <p class="sg-bench-name">Bloomberg Philanthropies</p>
+            <p class="sg-bench-cost">$1M–$2M+</p>
+            <p class="sg-bench-note">Enterprise build with custom data viz, video production pipeline.</p>
+          </div>
+          <div class="sg-bench">
+            <p class="sg-bench-name">Chicago Community Trust</p>
+            <p class="sg-bench-cost">$200K–$350K</p>
+            <p class="sg-bench-note">Mightybytes-led redesign with resident-led storytelling focus.</p>
+          </div>
+          <div class="sg-bench">
+            <p class="sg-bench-name">Doris Duke Foundation</p>
+            <p class="sg-bench-cost">$250K–$500K</p>
+            <p class="sg-bench-note">National-centers architecture; thematic editorial system.</p>
+          </div>
+        </div>
+
+        <div class="sg-quote">
+          <p>"Our redesign took 18 months, thousands of hours of research, and a full agency partnership."<span class="src">— paraphrased from MacArthur's published redesign retrospective</span></p>
+        </div>
+
+        <!-- The estimate -->
+        <div class="sg-estimate">
+          <div class="sg-est-grid">
+            <div>
+              <p style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.22em; color: var(--amber-soft); font-weight: 700; margin-bottom: 10px;">Walder Foundation rebuild · 2026</p>
+              <p class="sg-est-big"><span class="strike">$180K</span>$24K<span style="font-size: 0.45em; color: rgba(255,255,255,0.6); margin-left: 10px;">–$48K</span></p>
+              <p class="sg-est-sub">Fixed-scope one-time build, peer-grade quality, AI-accelerated delivery. Roughly <strong>75–87% below</strong> what a traditional agency would quote for a comparable deliverable — because our build pipeline didn't exist the last time peers rebuilt.</p>
+            </div>
+            <ul class="sg-est-list">
+              <li><span>Discovery, strategy &amp; IA</span><strong>$3K–$6K</strong></li>
+              <li><span>Design system &amp; component library</span><strong>$5K–$10K</strong></li>
+              <li><span>Core page build (15 bespoke pages)</span><strong>$6K–$12K</strong></li>
+              <li><span>News + Press migration (145 pages, templated)</span><strong>$3K–$6K</strong></li>
+              <li><span>Headless CMS, forms, search, analytics</span><strong>$2.5K–$5K</strong></li>
+              <li><span>SEO, AEO, structured data, redirects</span><strong>$2K–$4K</strong></li>
+              <li><span>Accessibility (WCAG 2.2 AA) &amp; QA</span><strong>$1.5K–$3K</strong></li>
+              <li><span>Launch, DNS cutover, training, handoff</span><strong>$1K–$2K</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 860px;">
+          <div style="padding: 22px 24px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;">
+            <p style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--amber-soft); font-weight: 700; margin-bottom: 8px;">Steady-state retainer</p>
+            <p style="font-family: 'Fraunces', Georgia, serif; font-size: 1.6rem; color: #fff; line-height: 1; margin-bottom: 8px;">$100–$200<span style="font-size: 0.55em; color: rgba(255,255,255,0.6);"> / month</span></p>
+            <p style="color: rgba(255,255,255,0.72); font-size: 0.9rem;">Matches the site's real growth pace: a couple of news posts a month, small content edits, hosting, monitoring, and uptime — everything covered, flat fee.</p>
+          </div>
+          <div style="padding: 22px 24px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;">
+            <p style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--amber-soft); font-weight: 700; margin-bottom: 8px;">Active-program retainer</p>
+            <p style="font-family: 'Fraunces', Georgia, serif; font-size: 1.6rem; color: #fff; line-height: 1; margin-bottom: 8px;">$1.5K–$4K<span style="font-size: 0.55em; color: rgba(255,255,255,0.6);"> / month</span></p>
+            <p style="color: rgba(255,255,255,0.72); font-size: 0.9rem;">For seasons with heavier lift — new campaigns, Impact Commons refreshes, annual reports, microsites, multilingual content, or quarterly editorial pushes.</p>
+          </div>
+        </div>
+        <p style="margin-top: 18px; color: rgba(255,255,255,0.6); font-size: 0.85rem; max-width: 78ch;">
+          Both tiers are fully managed — you email, we publish. Compare to a typical peer foundation spend of $8K–$25K/month with an agency of record.
+        </p>
+        <p style="margin-top: 12px; color: rgba(255,255,255,0.55); font-size: 0.82rem; max-width: 78ch;">
+          <em>Pricing bands reflect scope: the low end assumes Walder supplies existing copy and grantee photography; the high end covers new "Perspectives" video production, original copywriting, and expanded multilingual launch scope.</em>
+        </p>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="sg-timeline" aria-labelledby="timelineHeading">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow small">Timeline</p>
+          <h2 id="timelineHeading" class="display-sm">Eight to ten weeks from kickoff to launch.</h2>
+          <p class="section-sub">Parallelized where AI lets us, sequential where human approval is load-bearing.</p>
+        </header>
+
+        <div class="sg-phases">
+          <div class="sg-phase">
+            <span class="sg-phase-week">Weeks 1–2</span>
+            <h4>Discovery</h4>
+            <p>Stakeholder interviews, content audit of all 177 URLs, persona map, success metrics, brand refresh.</p>
+          </div>
+          <div class="sg-phase">
+            <span class="sg-phase-week">Weeks 2–4</span>
+            <h4>Design &amp; system</h4>
+            <p>Homepage + pillar pages at high fidelity, component library, accessibility spec, motion spec.</p>
+          </div>
+          <div class="sg-phase">
+            <span class="sg-phase-week">Weeks 3–7</span>
+            <h4>Build</h4>
+            <p>Core marketing pages, Impact Commons, Partner Journey, CMS integration, news + press migration.</p>
+          </div>
+          <div class="sg-phase">
+            <span class="sg-phase-week">Weeks 7–8</span>
+            <h4>Content &amp; polish</h4>
+            <p>Grantee "Perspectives" video production, copy refinement, SEO + AEO finalization, QA.</p>
+          </div>
+          <div class="sg-phase">
+            <span class="sg-phase-week">Weeks 9–10</span>
+            <h4>Launch &amp; train</h4>
+            <p>DNS cutover, 301 redirect validation, team training on the Claude-assisted workflow, launch comms.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="sg-cta" id="cta" aria-labelledby="ctaHeading">
+      <div class="wrap">
+        <p class="eyebrow small" style="color: var(--amber-soft);">Ready when you are</p>
+        <h2 id="ctaHeading" class="display-sm">Let's make Walder's digital footprint match its field work.</h2>
+        <p>
+          The concept site is live — you're two clicks away from seeing what peer parity looks like.
+          A full build runs 8–10 weeks and comes in at a fraction of what MacArthur or Bloomberg spent,
+          without sacrificing the craft that made those sites worth citing.
+        </p>
+        <div class="sg-cta-actions">
+          <a class="btn btn-primary" href="index.html">View the concept site</a>
+          <a class="btn btn-outline-light" href="mailto:hello@orbisdesign.com?subject=Walder%20Foundation%20Rebuild">Schedule a walkthrough</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (compact) -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="foot-brand">
+        <img src="assets/img/walder-logo-white.png" alt="Walder Foundation" />
+        <p class="tagline">Powering a sustainable future<sup>®</sup></p>
+        <p class="addr">Concept rebuild · Strategy brief · 2026</p>
+      </div>
+      <nav aria-label="Footer: Concept">
+        <h4>The Concept</h4>
+        <ul>
+          <li><a href="index.html">Homepage rebuild</a></li>
+          <li><a href="#strategy">Strategy</a></li>
+          <li><a href="#platform">Platform shift</a></li>
+          <li><a href="#seo">SEO &amp; AEO</a></li>
+          <li><a href="#economics">Economics</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Footer: Walder">
+        <h4>Walder Foundation</h4>
+        <ul>
+          <li><a href="https://www.walderfoundation.org/" rel="external">Current site</a></li>
+          <li><a href="index.html#pillars">Our Work</a></li>
+          <li><a href="index.html#voices">Voices</a></li>
+          <li><a href="index.html#partner">Partner</a></li>
+          <li><a href="index.html#legacy">Legacy</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Footer: This Brief">
+        <h4>This Brief</h4>
+        <ul>
+          <li><a href="#opportunity">The Opportunity</a></li>
+          <li><a href="#claude">Built with Claude</a></li>
+          <li><a href="#economics">Cost breakdown</a></li>
+          <li><a href="#cta">Get started</a></li>
+        </ul>
+      </nav>
+      <div class="foot-social">
+        <h4>Built by</h4>
+        <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 10px;">Orbis Design · Chicago</p>
+        <p style="color: rgba(255,255,255,0.5); font-size: 0.82rem;">AI-native digital craft for mission-driven organizations.</p>
+      </div>
+    </div>
+    <div class="foot-strip">
+      <div class="wrap foot-strip-inner">
+        <p>© 2026 — Concept brief for demonstration. Walder Foundation marks are used for illustrative purposes.</p>
+        <ul class="meta-links">
+          <li><a href="index.html">← Back to concept</a></li>
+          <li><span class="eco-badge">Eco-hosted</span></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Lightweight reveal-on-scroll for strategy page
+    (() => {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const targets = document.querySelectorAll('.sg-point, .sg-pillar, .sg-compare-card, .sg-step, .sg-seo-card, .sg-sitemap, .sg-bench, .sg-estimate, .sg-phase, .sg-quote');
+      targets.forEach(el => el.classList.add('reveal-sm'));
+      if (!prefersReduced && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12 });
+        targets.forEach(el => io.observe(el));
+      } else {
+        targets.forEach(el => el.classList.add('is-in'));
+      }
+    })();
+  </script>
+</body>
+</html>
