@@ -3,7 +3,13 @@
 
 [build]
   publish = "site"
+  edge_functions = "netlify/edge-functions"
   # No build command — this is a plain static site.
+
+# Password gate — runs on every request before static file serving.
+[[edge_functions]]
+  function = "gate"
+  path = "/*"
 
 # Pretty URLs: /strategy → /strategy.html
 [[redirects]]
